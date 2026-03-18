@@ -1,0 +1,17 @@
+const mongoose = require("mongoose")
+
+const connection = (URL) => {
+    try {
+        mongoose.connect(URL)
+
+        const db = mongoose.connection
+
+        db.once("open", () => {
+            console.log("DB Connnected");
+        })
+    } catch (error) {
+        console.log("DB Connection Error: ", error);
+    }
+}
+
+module.exports = connection
