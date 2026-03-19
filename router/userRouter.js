@@ -3,8 +3,8 @@ const userController = require("../controller/userController")
 
 router.post("/create", userController.createUser)
 router.get("/userlist", userController.userlist)
-router.get("/users", userController.user)
-router.put("/edit", userController.updateUser)
-router.delete("/delete", userController.deleteUser)
+router.get("/users/:id", userController.user)
+router.put("/edit/:id", userController.updateUser)
+router.delete("/delete/:id", userController.deleteUser)
 
 module.exports = router
